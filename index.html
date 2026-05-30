@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+</head>
+<body>
+
+<h2>AI Chatbot</h2>
+
+<input type="text" id="msg" placeholder="Ask anything">
+<button onclick="sendMessage()">Send</button>
+
+<br><br>
+
+<div id="reply"></div>
+
+<script>
+async function sendMessage() {
+
+    let message = document.getElementById("msg").value;
+
+    try {
+
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        document.getElementById("reply").innerHTML =
+            "<b>Bot:</b><br>" + data.response;
+
+    } catch(error) {
+
+        console.log(error);
+
+        document.getElementById("reply").innerHTML =
+            "Error: " + error;
+    }
+}
+</script>
+
+</body>
+</html>
